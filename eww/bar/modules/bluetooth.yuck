@@ -2,5 +2,5 @@
 
 (defwidget bluetooth [] 
   ; blueman-manager isn't installed; use the built-in bt popup on left-click too
-  (eventbox :cursor "pointer" :onclick "./bar/popup-menus/scripts/toggle-bt.sh" :onrightclick "./bar/popup-menus/scripts/toggle-bt.sh" (label :text "${bluetooth.icon}" :class "bt-i"))
+  (eventbox :cursor "pointer" :onclick "./bar/popup-menus/scripts/toggle-bt.sh" :onhover "./bar/popup-menus/scripts/toggle-bt.sh open" (label :text "${bluetooth.icon}" :class "bt-i"))
 )

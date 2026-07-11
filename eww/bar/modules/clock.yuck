@@ -2,6 +2,6 @@
 
 (defwidget clock [] 
 	(box :space-evenly false :orientation "h"
-  (eventbox :cursor "pointer" :onclick "hyprctl dispatch exec gnome-clocks"(label :text "󰥔" :class "clk-i"))
-	(eventbox :cursor "pointer" :onclick "./bar/popup-menus/scripts/toggle-cal.sh" (label :text "${dt}" :class "clk-t")))
+  (eventbox :cursor "pointer" :onclick "gnome-clocks &"(label :text "󰥔" :class "clk-i"))
+	(eventbox :cursor "pointer" :onclick "./bar/popup-menus/scripts/toggle-cal.sh" :onhover "./bar/popup-menus/scripts/toggle-cal.sh open" (label :text "${dt}" :class "clk-t")))
 )
