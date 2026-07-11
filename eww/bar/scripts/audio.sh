@@ -16,44 +16,13 @@ get_default_sink() {
 
 # Utility: Get volume (average of channels in %) and mute status of a sink
 get_sink_state() {
-  local sink="$1"
-  # Get volume as % average of channels
-  local volume
-  volume=$(pactl list sinks | awk -v sink="$sink" '
-    $0 ~ "Sink #" {in_sink=0}
-    $0 ~ "Name: " sink {in_sink=1}
-    in_sink && /Volume:/ {
-      # Extract all volume percentages, sum and count channels
-      match($0, /([0-9]{1,3})%/, m)
-      if (m[1]) {
-        print m[1]
-        exit
-      }
-    }
-  ')
-
-  # If above extraction fails fallback with more comprehensive logic
-  if [[ -z "$volume" ]]; then
-    # complex parsing with average of all channels
-    volume=$(pactl list sinks | awk -v sink="$sink" '
-    $0 ~ "Sink #" {in_sink=0; vol_sum=0; chan_count=0}
-    $0 ~ "Name: " sink {in_sink=1}
-    in_sink && /Volume:/ {
-      for (i=1; i<=NF; i++) {
-        if ($i ~ /[0-9]+%/) {
-          gsub("%","",$i)
-          vol_sum += $i
-          chan_count++
-        }
-      }
-    }
-    END { if (chan_count>0) print int(vol_sum/chan_count); else print 0 }
-    ')
-  fi
-
-  # Get mute status: yes/no
-  local mute
-  mute=$(pactl get-sink-mute "$sink" | awk '{print $2}')
+  # wpctl instead of parsing `pactl list sinks`: the old awk skipped the
+  # real Volume line at 0% (awk treats a captured "0" as false) and fell
+  # through to "Base Volume: 100%", so the widget showed 100% at volume 0.
+  local out volume mute=no
+  out=$(wpctl get-volume @DEFAULT_AUDIO_SINK@) # e.g. "Volume: 0.65 [MUTED]"
+  volume=$(awk '{print int($2 * 100)}' <<<"$out")
+  [[ "$out" == *MUTED* ]] && mute=yes
 
   echo "$volume" "$mute"
 }
