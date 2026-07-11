@@ -26,7 +26,9 @@
    :anchor "top right")
   :stacking "overlay"
 	(box
-  (revealer :transition "slideright" :reveal notifhisrev (box :class "notif-container" (scroll :hscroll false :vscroll true (literal :content end-histories))))))
+  (revealer :transition "slideright" :reveal notifhisrev
+    (eventbox :onhoverlost "./notifications/scripts/toggle-notifications-history.sh close"
+      (box :class "notif-container" (scroll :hscroll false :vscroll true (literal :content end-histories)))))))
 
 (defwindow reply-frame
   :monitor 0
