@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-AUR_HELPER="paru"
+AUR_HELPER="yay"
 UPDATES_DIR="/tmp/updates"
 ICON="󰮯"
 INTERVAL_MINUTES=10
@@ -66,6 +66,7 @@ generate_json_output() {
         boldpkg=$(boldify_ascii "$pkg")
         printf '%s %s\n' "$boldpkg" "$rest"
       done \
+    | tr '\t' ' ' \
     | sed -z 's/\n/\\n/g' \
     | sed -E 's|</?b>||g' \
     | sed -E 's|<span[^>]*>||g' \
