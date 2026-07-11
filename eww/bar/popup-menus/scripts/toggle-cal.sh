@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# onhover passes "open": only open, never close (hover jitter must not toggle)
+[ "$1" = "open" ] && [ "$(eww get calrev)" = "true" ] && exit 0
+
 # onhoverlost passes "close": never (re)open from a hover-out event
 [ "$1" = "close" ] && [ "$(eww get calrev)" != "true" ] && exit 0
 

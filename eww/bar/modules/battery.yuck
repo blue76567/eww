@@ -2,6 +2,6 @@
 
 (defwidget battery []
 	(box :space-evenly false :orientation "h"
-  (eventbox :cursor "pointer" :onclick "./bar/popup-menus/scripts/toggle-cpu-profile.sh"(label :text "${bat.icon}" :class "bat-i"))
+  (eventbox :cursor "pointer" :onclick "./bar/popup-menus/scripts/toggle-cpu-profile.sh" :onhover "./bar/popup-menus/scripts/toggle-cpu-profile.sh open"(label :text "${bat.icon}" :class "bat-i"))
 	(label :text "${bat.percent}%" :class "bat-t"))
 )

@@ -1,5 +1,5 @@
 (defwidget notifications []
-  (eventbox :cursor "pointer" :onclick "./notifications/scripts/toggle-notifications-history.sh"
+  (eventbox :cursor "pointer" :onclick "./notifications/scripts/toggle-notifications-history.sh" :onhover "./notifications/scripts/toggle-notifications-history.sh open"
 	(label :text "" :class "notif-hist")
 	)
 )

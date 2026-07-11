@@ -2,6 +2,13 @@
 
 set -euo pipefail
 
+# Wait for pipewire/pulse at boot: with set -e the first failing pactl
+# call would kill this listener and leave the widget blank all session.
+for _ in $(seq 1 30); do
+	pactl info >/dev/null 2>&1 && break
+	sleep 1
+done
+
 # Utility: Get default sink name
 get_default_sink() {
   pactl info | awk -F': ' '/Default Sink/ {print $2}'
@@ -74,14 +81,12 @@ get_icon() {
     *[Cc]ar*) icon="󰄋" ;;
     *) 
       # Default icon based on volume level thresholds
-      if (( volume == 0 )); then
-        icon="󰖀"  # muted volume icon (alternative)
-      elif (( volume <= 33 )); then
-        icon="󰕾"
+      if (( volume <= 33 )); then
+        icon="󰕿"
       elif (( volume <= 66 )); then
-        icon="󰕿"
+        icon="󰖀"
       else
-        icon="󰕿"
+        icon="󰕾"
       fi
       ;;
   esac
