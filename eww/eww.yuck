@@ -4,6 +4,7 @@
 (include "./bar/popup-menus/dashboard/dashboard.yuck")
 (include "./bar/popup-menus/media/media.yuck")
 
+(include "./bar/popup-menus/utils/audio.yuck")
 (include "./bar/popup-menus/utils/bluetooth.yuck")
 (include "./bar/popup-menus/utils/cpu-profile.yuck")
 (include "./bar/popup-menus/utils/wifi.yuck")
@@ -14,7 +15,5 @@
 
 (include "./widgets/bg-panel/bg-panel.yuck")
 (include "./widgets/activate-linux/activate-linux.yuck")
-
-(include "./lock/lock.yuck")
 
 (include "./osd/osd.yuck")

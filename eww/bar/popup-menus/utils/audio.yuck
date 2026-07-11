@@ -1,0 +1,122 @@
+(defwindow toggle-menu-audio
+  :namespace "toggle-menu-audio"
+  :monitor   0
+  :stacking  "overlay"
+  :geometry  (geometry
+               :anchor "top right"
+               :width  "30%"
+               :height "100px"
+               :x      170
+             )
+  (box
+    :space-evenly false
+    :halign       "end"
+	:valign		  "start"
+    (revealer
+      :transition "slideup"
+      :reveal     tgarev
+      :duration   "200ms"
+      (toggle-menu-audio)
+    )
+  )
+)
+
+(defvar tgarev false)
+
+(defpoll sinks :interval "2s" :initial "[]" `./bar/popup-menus/utils/scripts/getsinks.sh`)
+
+(defwidget toggle-menu-audio []
+  (eventbox
+	:onhoverlost "./bar/popup-menus/scripts/toggle-audio.sh close"
+    (box
+      :class        "parent"
+      :space-evenly false
+      :orientation  "v"
+
+      ;; Header section
+      (box
+        :class        "header"
+        :space-evenly false
+
+        (label
+          :class "title"
+          :text  "     Audio"
+        )
+
+        (button
+          :class   "exit"
+          :onclick "./bar/popup-menus/scripts/toggle-audio.sh"
+          (label :text " ")
+        )
+      )
+
+      ;; Body section
+      (box
+        :class        "body"
+        :space-evenly false
+        :orientation  "v"
+
+        ;; Volume slider (mute toggle on the icon)
+        (box
+          :class        "audio-slider-box"
+          :space-evenly false
+
+          (eventbox
+            :cursor "pointer"
+            (button
+              :class   "audio-mute"
+              :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+              (label :text "${volume.icon}")
+            )
+          )
+
+          (scale
+            :class        "audio-vol"
+            :hexpand      true
+            :min          0
+            :max          101
+            :round-digits 0
+            :value        {volume.value}
+            :onchange     "wpctl set-volume @DEFAULT_AUDIO_SINK@ {}%"
+          )
+        )
+
+        ;; Output devices
+        (label
+          :class  "audio-section"
+          :halign "start"
+          :text   "Output Device"
+        )
+
+        (box
+          :space-evenly false
+          :orientation  "v"
+          (for sink in sinks
+            (eventbox
+              :cursor "pointer"
+              (button
+                :class   {sink.default ? "button audio-active" : "button"}
+                :onclick "pactl set-default-sink ${sink.id}"
+                (box
+                  :space-evenly false
+                  (label :halign "start" :hexpand true :limit-width 30 :text "󰓃   ${sink.name}")
+                  (label :halign "end" :visible {sink.default} :text "")
+                )
+              )
+            )
+          )
+        )
+
+        ;; Full mixer
+        (eventbox
+          :cursor "pointer"
+          (button
+            :class   "button"
+            :onclick "pavucontrol &"
+            (label :text "󰕮   Open Mixer")
+          )
+        )
+      )
+    )
+  )
+)
