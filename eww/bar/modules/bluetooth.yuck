@@ -1,5 +1,6 @@
 (deflisten bluetooth `./bar/scripts/bluetooth.sh`)
 
 (defwidget bluetooth [] 
-  (eventbox :cursor "pointer" :onclick "hyprctl dispatch exec blueman-manager" :onrightclick "./bar/popup-menus/scripts/toggle-bt.sh" (label :text "${bluetooth.icon}" :class "bt-i"))
+  ; blueman-manager isn't installed; use the built-in bt popup on left-click too
+  (eventbox :cursor "pointer" :onclick "./bar/popup-menus/scripts/toggle-bt.sh" :onrightclick "./bar/popup-menus/scripts/toggle-bt.sh" (label :text "${bluetooth.icon}" :class "bt-i"))
 )

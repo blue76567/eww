@@ -1,8 +1,12 @@
 #!/bin/bash
 
-if [[ -z $(eww active-windows | grep 'media') ]]; then
-	eww open media && eww update mediarev=true
-else
+# onhoverlost passes "close": never (re)open from a hover-out event
+[ "$1" = "close" ] && [ "$(eww get mediarev)" != "true" ] && exit 0
+
+if [ "$(eww get mediarev)" = "true" ]; then
 	eww update mediarev=false
-	(sleep 0.2 && eww close media) &
+	(sleep 0.3 && [ "$(eww get mediarev)" = "false" ] && eww close media) &
+else
+	eww open media
+	eww update mediarev=true
 fi

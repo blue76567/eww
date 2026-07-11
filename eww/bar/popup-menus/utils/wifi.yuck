@@ -25,7 +25,7 @@
 
 (defwidget toggle-menu-wifi []
   (eventbox
-	:onhoverlost "./bar/popup-menus/scripts/toggle-wifi.sh"
+	:onhoverlost "./bar/popup-menus/scripts/toggle-wifi.sh close"
     (box
       :class        "parent"
       :space-evenly false

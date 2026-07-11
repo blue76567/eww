@@ -1,7 +1,7 @@
 (defwindow calender
   :namespace    "calender"
   :monitor      0
-  :stacking     "fg"
+  :stacking     "overlay"
   :geometry     (geometry
                   :anchor "top right"
                   :width  "30%"
@@ -33,7 +33,7 @@
 
 (defwidget calender []
   (eventbox
-	:onhoverlost "./bar/popup-menus/scripts/toggle-cal.sh"
+	:onhoverlost "./bar/popup-menus/scripts/toggle-cal.sh close"
     (box
       :class        "cal-container"
       :space-evenly  false

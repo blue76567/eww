@@ -1,8 +1,12 @@
 #!/bin/bash
 
-if [[ -z $(eww active-windows | grep 'toggle-cpu-profile') ]]; then
-    eww open toggle-cpu-profile && eww update tgcrev=true
+# onhoverlost passes "close": never (re)open from a hover-out event
+[ "$1" = "close" ] && [ "$(eww get tgcrev)" != "true" ] && exit 0
+
+if [ "$(eww get tgcrev)" = "true" ]; then
+	eww update tgcrev=false
+	(sleep 0.3 && [ "$(eww get tgcrev)" = "false" ] && eww close toggle-cpu-profile) &
 else
-    eww update tgcrev=false
-    (sleep 0.2 && eww close toggle-cpu-profile) &
+	eww open toggle-cpu-profile
+	eww update tgcrev=true
 fi

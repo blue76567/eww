@@ -25,7 +25,7 @@
 
 (defwidget toggle-menu-bt []
   (eventbox
-	:onhoverlost "./bar/popup-menus/scripts/toggle-bt.sh"
+	:onhoverlost "./bar/popup-menus/scripts/toggle-bt.sh close"
 	(box
       :class        "parent"
       :space-evenly false

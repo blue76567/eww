@@ -1,8 +1,12 @@
 #!/bin/bash
 
-if [[ -z $(eww active-windows | grep 'toggle-menu-wifi') ]]; then
-    eww open toggle-menu-wifi && eww update tgwrev=true
+# onhoverlost passes "close": never (re)open from a hover-out event
+[ "$1" = "close" ] && [ "$(eww get tgwrev)" != "true" ] && exit 0
+
+if [ "$(eww get tgwrev)" = "true" ]; then
+	eww update tgwrev=false
+	(sleep 0.3 && [ "$(eww get tgwrev)" = "false" ] && eww close toggle-menu-wifi) &
 else
-    eww update tgwrev=false
-    (sleep 0.2 && eww close toggle-menu-wifi) &
+	eww open toggle-menu-wifi
+	eww update tgwrev=true
 fi

@@ -20,7 +20,7 @@
 (defvar LAUNCHER "rofi -show drun")
 (defvar TERMINAL "kitty")
 (defvar FILE_MANAGER "nemo")
-(defvar FIREFOX "librewolf")
+(defvar FIREFOX "firefox")
 (defvar DISCORD "vesktop")
 (defvar SPOTIFY "spotify-launcher")
 

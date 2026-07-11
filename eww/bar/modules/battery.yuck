@@ -1,7 +1,7 @@
-(deflisten baticon `./bar/scripts/baticon.sh`)
+(deflisten bat :initial '{"icon": "󰁹", "percent": 0}' :return-type "json" `./bar/scripts/baticon.sh`)
 
-(defwidget battery [] 
+(defwidget battery []
 	(box :space-evenly false :orientation "h"
-  (eventbox :cursor "pointer" :onclick "./bar/popup-menus/scripts/toggle-cpu-profile.sh"(label :text "${baticon}" :class "bat-i"))
-	(label :text "${EWW_BATTERY.BAT0.capacity}%" :class "bat-t"))
+  (eventbox :cursor "pointer" :onclick "./bar/popup-menus/scripts/toggle-cpu-profile.sh"(label :text "${bat.icon}" :class "bat-i"))
+	(label :text "${bat.percent}%" :class "bat-t"))
 )

@@ -1,7 +1,7 @@
 (defwindow dash
 	:namespace "dashboard"
     :monitor 0
-    :stacking "fg"
+    :stacking "overlay"
     :geometry (geometry :anchor "top left"
                         :x "5px"
                         :y "-4px"
@@ -22,7 +22,7 @@
                   "uptime -p"
 )
 
-(defvar dashrev true)
+(defvar dashrev false)
 
 (defpoll gpu
   :interval "1s"
@@ -36,7 +36,7 @@
 (defwidget usrctl-widget [uptime]
     (eventbox :space-evenly false
          :valign "start"
-	:onhoverlost "./bar/popup-menus/scripts/toggle-dashboard.sh"
+	:onhoverlost "./bar/popup-menus/scripts/toggle-dashboard.sh close"
     (eventbox :class "shadow-container"
          :onhoverlost "./scripts/usrctl.sh"
          (box :orientation "v"
@@ -272,7 +272,7 @@
                                          :max 101 
                                          :min 0
                                          :round-digits 0
-                                         :onchange "pamixer --set-volume {}"
+                                         :onchange "wpctl set-volume @DEFAULT_AUDIO_SINK@ {}%"
                                   )
                              )
                              (box :class "light-slider"

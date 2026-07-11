@@ -1,8 +1,12 @@
 #!/bin/bash
 
-if [[ -z $(eww active-windows | grep 'toggle-menu-bt') ]]; then
-    /usr/bin/eww open toggle-menu-bt && /usr/bin/eww update tgbrev=true
+# onhoverlost passes "close": never (re)open from a hover-out event
+[ "$1" = "close" ] && [ "$(eww get tgbrev)" != "true" ] && exit 0
+
+if [ "$(eww get tgbrev)" = "true" ]; then
+	eww update tgbrev=false
+	(sleep 0.3 && [ "$(eww get tgbrev)" = "false" ] && eww close toggle-menu-bt) &
 else
-    /usr/bin/eww update tgbrev=false
-    (sleep 0.2 && /usr/bin/eww close toggle-menu-bt) &
+	eww open toggle-menu-bt
+	eww update tgbrev=true
 fi

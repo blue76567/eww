@@ -25,7 +25,7 @@
 
 (defwidget toggle-cpu-profile []
   (eventbox
-	:onhoverlost "./bar/popup-menus/scripts/toggle-cpu-profile.sh"
+	:onhoverlost "./bar/popup-menus/scripts/toggle-cpu-profile.sh close"
     (box
       :class        "parent"
       :space-evenly false
